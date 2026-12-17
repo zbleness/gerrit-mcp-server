@@ -1004,7 +1004,6 @@ async def list_change_comments(
     return {"change_id": change_id, "threads": _comment_threads(comments_by_file)}
 
 
-@mcp.tool()
 async def add_reviewer(
     change_id: str,
     reviewer: str,
@@ -1078,7 +1077,6 @@ async def add_reviewer(
         raise e
 
 
-@mcp.tool()
 async def set_ready_for_review(
     change_id: str,
     gerrit_base_url: Optional[str] = None,
@@ -1116,7 +1114,6 @@ async def set_ready_for_review(
         raise e
 
 
-@mcp.tool()
 async def set_work_in_progress(
     change_id: str,
     message: Optional[str] = None,
@@ -1156,7 +1153,6 @@ async def set_work_in_progress(
         raise e
 
 
-@mcp.tool()
 async def revert_change(
     change_id: str,
     message: Optional[str] = None,
@@ -1204,7 +1200,6 @@ async def revert_change(
         raise e
 
 
-@mcp.tool()
 async def revert_submission(
     change_id: str,
     message: Optional[str] = None,
@@ -1260,7 +1255,6 @@ async def revert_submission(
         raise e
 
 
-@mcp.tool()
 async def create_change(
     project: str,
     subject: str,
@@ -1336,7 +1330,6 @@ async def create_change(
         ]
 
 
-@mcp.tool()
 async def set_topic(
     change_id: str,
     topic: str,
@@ -1418,7 +1411,6 @@ class _HashtagsResult(TypedDict):
     hashtags: List[str]
 
 
-@mcp.tool()
 async def set_hashtags(
     change_id: str,
     add: Optional[List[str]] = None,
@@ -1874,7 +1866,6 @@ async def suggest_reviewers(
         ]
 
 
-@mcp.tool()
 async def abandon_change(
     change_id: str,
     message: Optional[str] = None,
@@ -2144,7 +2135,6 @@ class _PostedCommentResult(TypedDict):
     in_reply_to: Optional[str]
 
 
-@mcp.tool()
 async def post_review_comment(
     change_id: str,
     message: str,
@@ -2293,7 +2283,6 @@ class _PostedDraftResult(TypedDict):
     in_reply_to: Optional[str]
 
 
-@mcp.tool()
 async def post_draft_comment(
     change_id: str,
     message: str,
@@ -2544,7 +2533,6 @@ class _DeletedDraftResult(TypedDict):
     patch_set: int
 
 
-@mcp.tool()
 async def delete_draft_comment(
     change_id: str, draft_id: str, gerrit_base_url: Optional[str] = None
 ) -> _DeletedDraftResult:
@@ -2591,7 +2579,6 @@ class _DeletedDraftsResult(TypedDict):
     failed: List[_DraftDeleteFailure]
 
 
-@mcp.tool()
 async def delete_draft_comments(
     change_id: str, gerrit_base_url: Optional[str] = None
 ) -> _DeletedDraftsResult:
@@ -2633,7 +2620,6 @@ async def delete_draft_comments(
     return {"change_id": change_id, "deleted": deleted, "failed": failed}
 
 
-@mcp.tool()
 async def publish_drafts(
     change_id: str,
     message: Optional[str] = None,
